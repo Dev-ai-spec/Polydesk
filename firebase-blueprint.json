@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Stores workspace locale and light/dark theme preferences for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "preferredLocale": {
+          "type": "string",
+          "description": "Active workspace UI language code.",
+          "enum": ["en", "es", "fr", "de", "hi", "ja"],
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "preferredTheme": {
+          "type": "string",
+          "description": "Workspace color theme mode.",
+          "enum": ["light", "dark"],
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "preferredLocale", "preferredTheme", "createdAt", "updatedAt"]
+    },
+    "GlossaryTerm": {
+      "title": "GlossaryTerm",
+      "description": "A bilingual term pair saved by a user for email and document cross-referencing.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceLang": {
+          "type": "string",
+          "description": "Source language code.",
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "targetLang": {
+          "type": "string",
+          "description": "Target language code.",
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "sourceTerm": {
+          "type": "string",
+          "description": "Source language phrase or term.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "targetTerm": {
+          "type": "string",
+          "description": "Target language translation.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "description": "Optional domain category label.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "description": "Usage context or grammar notes.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "sourceLang",
+        "targetLang",
+        "sourceTerm",
+        "targetTerm",
+        "category",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EmailTemplate": {
+      "title": "EmailTemplate",
+      "description": "Reusable multilingual email template for one-click insertion into Gmail composer.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short template title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "description": "Template language code.",
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "subject": {
+          "type": "string",
+          "description": "Pre-filled email subject line.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "body": {
+          "type": "string",
+          "description": "Template message body.",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "language", "subject", "body", "createdAt", "updatedAt"]
+    },
+    "WorkspaceDocument": {
+      "title": "WorkspaceDocument",
+      "description": "Metadata, deterministic text excerpt, and user notes for an inspected document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase UID matching parent user path.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original uploaded file name.",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "fileType": {
+          "type": "string",
+          "description": "Normalized file extension.",
+          "enum": ["pdf", "docx", "xlsx", "pptx", "txt", "csv"],
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "fileSizeBytes": {
+          "type": "number",
+          "description": "File size in bytes."
+        },
+        "sectionCount": {
+          "type": "number",
+          "description": "Extracted pages, sheets, or slides count."
+        },
+        "wordCount": {
+          "type": "number",
+          "description": "Total extracted word count."
+        },
+        "previewText": {
+          "type": "string",
+          "description": "Deterministic extracted text excerpt.",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "userNotes": {
+          "type": "string",
+          "description": "User annotations and review notes.",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of document tags (up to 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "fileName",
+        "fileType",
+        "fileSizeBytes",
+        "sectionCount",
+        "wordCount",
+        "previewText",
+        "userNotes",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Per-user workspace locale and theme preferences."
+    },
+    "/users/{userId}/glossaryTerms/{termId}": {
+      "schema": { "$ref": "#/entities/GlossaryTerm" },
+      "description": "Per-user bilingual glossary dictionary entries."
+    },
+    "/users/{userId}/emailTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/EmailTemplate" },
+      "description": "Per-user multilingual email reply and compose templates."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceDocument" },
+      "description": "Per-user inspected document records, extracted summaries, and annotations."
+    }
+  }
+}

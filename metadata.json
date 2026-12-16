@@ -1,0 +1,6 @@
+{
+  "name": "PolyDesk",
+  "description": "Multilingual email and document productivity workspace with Gmail integration, deterministic Office and PDF document inspection, bilingual glossary management, and light/dark themes without any AI API keys.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
