@@ -1,5 +1,5 @@
-import { Check, FileText, Globe, Loader2, Mail, Moon, ShieldCheck, Sun } from 'lucide-react';
-import { useState } from 'react';
+import { Check, ExternalLink, FileText, Globe, Loader2, Mail, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { use25DTilt } from '../hooks/useInteractiveGestures.ts';
 import { LANGUAGE_OPTIONS, getTranslations } from '../i18n/translations.ts';
 import type { LocaleCode, ThemeMode } from '../types/workspace.ts';
@@ -31,8 +31,17 @@ export function SignedOutLanding({
   const t = getTranslations(locale);
   const [imgFailed, setImgFailed] = useState(false);
   const [signInBurstKey, setSignInBurstKey] = useState(0);
+  const [isInIframe, setIsInIframe] = useState(false);
   const heroTilt = use25DTilt(4);
   const brandTilt = use25DTilt(10);
+
+  useEffect(() => {
+    try {
+      setIsInIframe(window.self !== window.top);
+    } catch {
+      setIsInIframe(true);
+    }
+  }, []);
 
   const setupIndex =
     loginStage === 'authenticating' ? 0 : loginStage === 'syncing' ? 1 : loginStage === 'ready' ? 2 : -1;
@@ -121,9 +130,20 @@ export function SignedOutLanding({
               {notice && (
                 <div
                   role="alert"
-                  className="mb-5 p-3.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-sm text-red-700 dark:text-red-300 animate-panel-reveal"
+                  className="mb-5 p-3.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-sm text-red-700 dark:text-red-300 animate-panel-reveal space-y-2.5"
                 >
-                  {notice}
+                  <p>{notice}</p>
+                  {isInIframe && typeof window !== 'undefined' && (
+                    <a
+                      href={window.location.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold underline underline-offset-2 text-red-800 dark:text-red-200 hover:opacity-80"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{t.installGuideOpenTab}</span>
+                    </a>
+                  )}
                 </div>
               )}
 

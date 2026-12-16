@@ -273,10 +273,12 @@ async function startServer() {
     },
   );
 
+  const server = http.createServer(app);
+
   // Vite dev middleware vs production static assets
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, watch: null, ws: { server } },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -288,7 +290,6 @@ async function startServer() {
     });
   }
 
-  const server = http.createServer(app);
   const wss = new WebSocketServer({ noServer: true });
 
   server.on('upgrade', async (request, socket, head) => {

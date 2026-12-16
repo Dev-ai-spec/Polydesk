@@ -179,6 +179,24 @@ function WorkspaceShell() {
     return unsubscribe;
   }, [hydrateUserWorkspace]);
 
+  const formatSignInError = (err: unknown): string => {
+    const authErr = err as { code?: string; message?: string };
+    const code = authErr?.code || '';
+    if (code === 'auth/popup-blocked') {
+      return 'Your browser blocked the Google sign-in pop-up. Allow pop-ups for this site or open PolyDesk in a standalone tab below.';
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      return 'The Google sign-in window was closed before completing. Click Sign in with Google to try again.';
+    }
+    if (code === 'auth/unauthorized-domain') {
+      return `Domain "${window.location.hostname}" is not authorized for Firebase sign-in. Open PolyDesk in a standalone tab or add it in Firebase Auth settings.`;
+    }
+    if (code === 'auth/network-request-failed') {
+      return 'Network error while connecting to Google sign-in. Check your connection and try again.';
+    }
+    return authErr?.message || 'Sign-in could not be completed. Please try again.';
+  };
+
   const handleLogin = async () => {
     isLoginFlowRef.current = true;
     setIsLoggingIn(true);
@@ -189,7 +207,11 @@ function WorkspaceShell() {
       setUser(result.user);
       setToken(result.accessToken);
       setLoginStage('syncing');
-      await hydrateUserWorkspace(result.user.uid);
+      try {
+        await hydrateUserWorkspace(result.user.uid);
+      } catch (syncErr) {
+        console.error('Workspace hydration error:', syncErr);
+      }
       setLoginStage('ready');
       await new Promise((resolve) => window.setTimeout(resolve, 260));
       setNeedsAuth(false);
@@ -197,7 +219,7 @@ function WorkspaceShell() {
     } catch (err) {
       console.error('Sign-in failed:', err);
       setLoginStage('idle');
-      setAuthNotice('Sign-in was cancelled or blocked. Please allow pop-ups and try again.');
+      setAuthNotice(formatSignInError(err));
     } finally {
       isLoginFlowRef.current = false;
       setIsLoggingIn(false);

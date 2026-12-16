@@ -6,7 +6,6 @@ import {
   getDoc,
   getDocs,
   limit,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -26,6 +25,18 @@ import type {
 
 function clampText(value: string, maxLength: number): string {
   return value.trim().slice(0, maxLength);
+}
+
+function timestampToMs(value: unknown): number {
+  if (!value || typeof value !== 'object') return 0;
+  const maybeTs = value as { toMillis?: () => number; seconds?: number };
+  if (typeof maybeTs.toMillis === 'function') {
+    return maybeTs.toMillis();
+  }
+  if (typeof maybeTs.seconds === 'number') {
+    return maybeTs.seconds * 1000;
+  }
+  return 0;
 }
 
 export async function getOrInitUserPreferences(
@@ -87,14 +98,15 @@ export async function listGlossaryTerms(uid: string): Promise<GlossaryTerm[]> {
     const q = query(
       collection(db, 'users', uid, 'glossaryTerms'),
       where('ownerId', '==', uid),
-      orderBy('createdAt', 'desc'),
       limit(50),
     );
     const snap = await getDocs(q);
-    return snap.docs.map((d) => ({
-      id: d.id,
-      ...(d.data() as Omit<GlossaryTerm, 'id'>),
-    }));
+    return snap.docs
+      .map((d) => ({
+        id: d.id,
+        ...(d.data() as Omit<GlossaryTerm, 'id'>),
+      }))
+      .sort((a, b) => timestampToMs(b.createdAt) - timestampToMs(a.createdAt));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
@@ -183,14 +195,15 @@ export async function listEmailTemplates(uid: string): Promise<EmailTemplate[]> 
     const q = query(
       collection(db, 'users', uid, 'emailTemplates'),
       where('ownerId', '==', uid),
-      orderBy('createdAt', 'desc'),
       limit(50),
     );
     const snap = await getDocs(q);
-    return snap.docs.map((d) => ({
-      id: d.id,
-      ...(d.data() as Omit<EmailTemplate, 'id'>),
-    }));
+    return snap.docs
+      .map((d) => ({
+        id: d.id,
+        ...(d.data() as Omit<EmailTemplate, 'id'>),
+      }))
+      .sort((a, b) => timestampToMs(b.createdAt) - timestampToMs(a.createdAt));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
@@ -269,14 +282,15 @@ export async function listWorkspaceDocuments(uid: string): Promise<WorkspaceDocu
     const q = query(
       collection(db, 'users', uid, 'documents'),
       where('ownerId', '==', uid),
-      orderBy('createdAt', 'desc'),
       limit(50),
     );
     const snap = await getDocs(q);
-    return snap.docs.map((d) => ({
-      id: d.id,
-      ...(d.data() as Omit<WorkspaceDocumentRecord, 'id'>),
-    }));
+    return snap.docs
+      .map((d) => ({
+        id: d.id,
+        ...(d.data() as Omit<WorkspaceDocumentRecord, 'id'>),
+      }))
+      .sort((a, b) => timestampToMs(b.createdAt) - timestampToMs(a.createdAt));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
