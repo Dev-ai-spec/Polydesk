@@ -1,6 +1,7 @@
 import {
   BookmarkCheck,
   BookmarkPlus,
+  Download,
   FileSpreadsheet,
   FileText,
   Presentation,
@@ -11,6 +12,10 @@ import {
 } from 'lucide-react';
 import { useMemo, useRef, useState, type DragEvent } from 'react';
 import { getTranslations } from '../i18n/translations.ts';
+import {
+  exportInspectedDocumentAsMarkdown,
+  exportInspectedDocumentAsPdf,
+} from '../lib/docExporters.ts';
 import { findGlossaryMatches, parseDocumentFile } from '../lib/docParsers.ts';
 import type {
   GlossaryTerm,
@@ -247,6 +252,29 @@ export function DocumentStudio({
     return FileText;
   };
 
+  const canExport = Boolean(parsedDoc || activeSavedRecord);
+
+  const buildExportPayload = () => ({
+    parsedDoc,
+    savedRecord: activeSavedRecord,
+    glossaryMatches,
+    notes: notesInput,
+    tags: tagsInput
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+  });
+
+  const handleExportMarkdown = () => {
+    if (!canExport) return;
+    exportInspectedDocumentAsMarkdown(buildExportPayload());
+  };
+
+  const handleExportPdf = () => {
+    if (!canExport) return;
+    exportInspectedDocumentAsPdf(buildExportPayload());
+  };
+
   const filteredSearch = docSearch.trim().toLowerCase();
 
   return (
@@ -260,7 +288,27 @@ export function DocumentStudio({
           <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.docsSubtitle}</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleExportMarkdown}
+            disabled={!canExport}
+            className="h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-[#2B2F39] bg-white dark:bg-[#17191E] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1F2229] transition-colors whitespace-nowrap shrink-0 disabled:opacity-45 disabled:pointer-events-none surface-25d-btn"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>{t.exportMarkdown}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportPdf}
+            disabled={!canExport}
+            className="h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-[#2B2F39] bg-white dark:bg-[#17191E] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1F2229] transition-colors whitespace-nowrap shrink-0 disabled:opacity-45 disabled:pointer-events-none surface-25d-btn"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>{t.exportPdf}</span>
+          </button>
+
           <input
             ref={fileInputRef}
             type="file"

@@ -151,6 +151,36 @@ export interface TranslationDictionary {
   languagePairsFilterLabel: string;
   uncategorizedLabel: string;
   noMatchingTerms: string;
+  shortcutsTitle: string;
+  shortcutsSubtitle: string;
+  shortcutsNavHeading: string;
+  shortcutsGeneralHeading: string;
+  shortcutOpenModalDesc: string;
+  shortcutCloseModalDesc: string;
+  shortcutToggleThemeDesc: string;
+  shortcutsButtonLabel: string;
+  shortcutCurrentLabel: string;
+  shortcutPressHint: string;
+  exportMarkdown: string;
+  exportPdf: string;
+  installApp: string;
+  installingApp: string;
+  appInstalledLabel: string;
+  installGuideTitle: string;
+  installGuideIframeHint: string;
+  installGuideOpenTab: string;
+  installGuideBrowserHint: string;
+  installGuideIosStep1: string;
+  installGuideIosStep2: string;
+  offlineBanner: string;
+  installStepShell: string;
+  installStepCache: string;
+  installStepReady: string;
+  loginSetupTitle: string;
+  loginStepAuth: string;
+  loginStepSync: string;
+  loginStepReady: string;
+  swipeHintLabel: string;
 }
 
 const en: TranslationDictionary = {
@@ -295,6 +325,36 @@ const en: TranslationDictionary = {
   languagePairsFilterLabel: 'Language pairs',
   uncategorizedLabel: 'Uncategorized',
   noMatchingTerms: 'No glossary terms match the active search or filter selections.',
+  shortcutsTitle: 'Keyboard shortcuts',
+  shortcutsSubtitle: 'Press a shortcut key or select a workspace below to jump immediately.',
+  shortcutsNavHeading: 'Workspace navigation',
+  shortcutsGeneralHeading: 'Workspace controls',
+  shortcutOpenModalDesc: 'Open or close this shortcuts dialog',
+  shortcutCloseModalDesc: 'Close dialog',
+  shortcutToggleThemeDesc: 'Toggle Daylight / 2.5D Dark mode',
+  shortcutsButtonLabel: 'Keyboard shortcuts',
+  shortcutCurrentLabel: 'Current',
+  shortcutPressHint: 'Shortcuts pause automatically while typing in text fields.',
+  exportMarkdown: 'Export Markdown',
+  exportPdf: 'Export PDF',
+  installApp: 'Install App',
+  installingApp: 'Installing...',
+  appInstalledLabel: 'Installed',
+  installGuideTitle: 'Install PolyDesk',
+  installGuideIframeHint: 'Open PolyDesk in a standalone browser tab, then click Install in your browser bar or sidebar for one-click desktop/mobile installation.',
+  installGuideOpenTab: 'Open standalone tab',
+  installGuideBrowserHint: 'Use your browser address bar Install button or browser menu ("Install PolyDesk" / "Add to Home Screen") to launch as a standalone app.',
+  installGuideIosStep1: '1. Tap the Share icon in the Safari toolbar.',
+  installGuideIosStep2: '2. Scroll down and select Add to Home Screen.',
+  offlineBanner: 'Offline mode — cached workspace assets active',
+  installStepShell: 'Preparing standalone app shell',
+  installStepCache: 'Registering offline cache & 3D icon',
+  installStepReady: 'Ready for one-tap launch',
+  loginSetupTitle: 'Setting up your workspace',
+  loginStepAuth: 'Verifying Google account & Gmail access',
+  loginStepSync: 'Syncing Documents & bilingual Glossary',
+  loginStepReady: 'Entering PolyDesk workspace',
+  swipeHintLabel: 'Swipe left or right to switch workspaces',
 };
 
 const es: TranslationDictionary = {
@@ -353,6 +413,36 @@ const es: TranslationDictionary = {
   languagePairsFilterLabel: 'Pares de idiomas',
   uncategorizedLabel: 'Sin categoría',
   noMatchingTerms: 'Ningún término coincide con la búsqueda o filtros activos.',
+  shortcutsTitle: 'Atajos de teclado',
+  shortcutsSubtitle: 'Pulsa una tecla o elige un espacio abajo para cambiar al instante.',
+  shortcutsNavHeading: 'Navegación de espacios',
+  shortcutsGeneralHeading: 'Controles del espacio',
+  shortcutOpenModalDesc: 'Abrir o cerrar este modal de atajos',
+  shortcutCloseModalDesc: 'Cerrar diálogo',
+  shortcutToggleThemeDesc: 'Alternar modo Claro / Oscuro 2.5D',
+  shortcutsButtonLabel: 'Atajos de teclado',
+  shortcutCurrentLabel: 'Actual',
+  shortcutPressHint: 'Los atajos se pausan al escribir en campos de texto.',
+  exportMarkdown: 'Exportar Markdown',
+  exportPdf: 'Exportar PDF',
+  installApp: 'Instalar app',
+  installingApp: 'Instalando...',
+  appInstalledLabel: 'Instalada',
+  installGuideTitle: 'Instalar PolyDesk',
+  installGuideIframeHint: 'Abre PolyDesk en una pestaña independiente y haz clic en Instalar en la barra del navegador o barra lateral.',
+  installGuideOpenTab: 'Abrir pestaña independiente',
+  installGuideBrowserHint: 'Usa el icono de Instalar en la barra de direcciones o el menú del navegador para abrirla como aplicación independiente.',
+  installGuideIosStep1: '1. Toca el botón Compartir en Safari.',
+  installGuideIosStep2: '2. Desplázate y elige Añadir a pantalla de inicio.',
+  offlineBanner: 'Sin conexión — usando recursos en caché',
+  installStepShell: 'Preparando aplicación independiente',
+  installStepCache: 'Registrando caché sin conexión e icono 3D',
+  installStepReady: 'Lista para abrir con un toque',
+  loginSetupTitle: 'Configurando tu espacio de trabajo',
+  loginStepAuth: 'Verificando cuenta de Google y acceso a Gmail',
+  loginStepSync: 'Sincronizando Documentos y Glosario bilingüe',
+  loginStepReady: 'Entrando al espacio PolyDesk',
+  swipeHintLabel: 'Desliza a izquierda o derecha para cambiar de espacio',
 };
 
 const fr: TranslationDictionary = {
@@ -398,6 +488,36 @@ const fr: TranslationDictionary = {
   languagePairsFilterLabel: 'Paires de langues',
   uncategorizedLabel: 'Sans catégorie',
   noMatchingTerms: 'Aucun terme ne correspond à la recherche ou aux filtres actifs.',
+  shortcutsTitle: 'Raccourcis clavier',
+  shortcutsSubtitle: 'Appuyez sur une touche ou sélectionnez un espace ci-dessous.',
+  shortcutsNavHeading: 'Navigation entre espaces',
+  shortcutsGeneralHeading: 'Commandes de l’espace',
+  shortcutOpenModalDesc: 'Ouvrir ou fermer cette fenêtre',
+  shortcutCloseModalDesc: 'Fermer la fenêtre',
+  shortcutToggleThemeDesc: 'Basculer entre Clair et Sombre 2.5D',
+  shortcutsButtonLabel: 'Raccourcis clavier',
+  shortcutCurrentLabel: 'Actif',
+  shortcutPressHint: 'Les raccourcis se désactivent lors de la saisie.',
+  exportMarkdown: 'Exporter Markdown',
+  exportPdf: 'Exporter PDF',
+  installApp: 'Installer l’app',
+  installingApp: 'Installation...',
+  appInstalledLabel: 'Installée',
+  installGuideTitle: 'Installer PolyDesk',
+  installGuideIframeHint: 'Ouvrez PolyDesk dans un onglet indépendant puis cliquez sur Installer dans la barre du navigateur ou la barre latérale.',
+  installGuideOpenTab: 'Ouvrir un onglet indépendant',
+  installGuideBrowserHint: 'Utilisez l’icône Installer dans la barre d’adresse ou le menu du navigateur pour lancer l’application de bureau.',
+  installGuideIosStep1: '1. Touchez le bouton Partager dans Safari.',
+  installGuideIosStep2: '2. Faites défiler et choisissez Sur l’écran d’accueil.',
+  offlineBanner: 'Hors ligne — utilisation des ressources en cache',
+  installStepShell: 'Préparation de l’application autonome',
+  installStepCache: 'Enregistrement du cache hors ligne et de l’icône 3D',
+  installStepReady: 'Prête pour un lancement instantané',
+  loginSetupTitle: 'Configuration de votre espace',
+  loginStepAuth: 'Vérification du compte Google et de Gmail',
+  loginStepSync: 'Synchronisation des Documents et du Glossaire',
+  loginStepReady: 'Ouverture de PolyDesk',
+  swipeHintLabel: 'Glissez à gauche ou à droite pour changer d’espace',
 };
 
 const de: TranslationDictionary = {
@@ -443,6 +563,36 @@ const de: TranslationDictionary = {
   languagePairsFilterLabel: 'Sprachpaare',
   uncategorizedLabel: 'Ohne Kategorie',
   noMatchingTerms: 'Keine Glossareinträge entsprechen den aktiven Filtern.',
+  shortcutsTitle: 'Tastenkürzel',
+  shortcutsSubtitle: 'Taste drücken oder unten einen Bereich zum schnellen Wechsel wählen.',
+  shortcutsNavHeading: 'Bereichsnavigation',
+  shortcutsGeneralHeading: 'Arbeitsbereich-Steuerung',
+  shortcutOpenModalDesc: 'Dieses Fenster öffnen oder schließen',
+  shortcutCloseModalDesc: 'Dialog schließen',
+  shortcutToggleThemeDesc: 'Hell- / 2.5D-Dunkelmodus umschalten',
+  shortcutsButtonLabel: 'Tastenkürzel',
+  shortcutCurrentLabel: 'Aktiv',
+  shortcutPressHint: 'Kürzel pausieren automatisch bei Eingaben in Textfeldern.',
+  exportMarkdown: 'Als Markdown',
+  exportPdf: 'Als PDF',
+  installApp: 'App installieren',
+  installingApp: 'Wird installiert...',
+  appInstalledLabel: 'Installiert',
+  installGuideTitle: 'PolyDesk installieren',
+  installGuideIframeHint: 'Öffnen Sie PolyDesk in einem eigenen Tab und klicken Sie auf Installieren in der Browserleiste.',
+  installGuideOpenTab: 'Eigenen Tab öffnen',
+  installGuideBrowserHint: 'Klicken Sie in der Adressleiste auf das Installationssymbol oder wählen Sie „PolyDesk installieren“ im Browsermenü.',
+  installGuideIosStep1: '1. Tippen Sie in Safari auf Teilen.',
+  installGuideIosStep2: '2. Wählen Sie „Zum Home-Bildschirm“.',
+  offlineBanner: 'Offlinemodus — zwischengespeicherte Daten aktiv',
+  installStepShell: 'Eigenständige App-Umgebung vorbereiten',
+  installStepCache: 'Offline-Cache & 3D-Symbol registrieren',
+  installStepReady: 'Bereit zum sofortigen Start',
+  loginSetupTitle: 'Arbeitsbereich wird eingerichtet',
+  loginStepAuth: 'Google-Konto & Gmail-Zugriff prüfen',
+  loginStepSync: 'Dokumente & Glossar synchronisieren',
+  loginStepReady: 'PolyDesk wird geöffnet',
+  swipeHintLabel: 'Nach links oder rechts wischen zum Wechseln',
 };
 
 const hi: TranslationDictionary = {
@@ -488,6 +638,36 @@ const hi: TranslationDictionary = {
   languagePairsFilterLabel: 'भाषा जोड़े',
   uncategorizedLabel: 'बिना श्रेणी',
   noMatchingTerms: 'सक्रिय खोज या फ़िल्टर से कोई शब्दकोश प्रविष्टि मेल नहीं खाती।',
+  shortcutsTitle: 'कीबोर्ड शॉर्टकट',
+  shortcutsSubtitle: 'तुरंत जाने के लिए शॉर्टकट कुंजी दबाएं या नीचे कार्यक्षेत्र चुनें।',
+  shortcutsNavHeading: 'कार्यक्षेत्र नेविगेशन',
+  shortcutsGeneralHeading: 'कार्यक्षेत्र नियंत्रण',
+  shortcutOpenModalDesc: 'शॉर्टकट विंडो खोलें या बंद करें',
+  shortcutCloseModalDesc: 'विंडो बंद करें',
+  shortcutToggleThemeDesc: 'डेलाइट / 2.5D डार्क मोड बदलें',
+  shortcutsButtonLabel: 'कीबोर्ड शॉर्टकट',
+  shortcutCurrentLabel: 'वर्तमान',
+  shortcutPressHint: 'टेक्स्ट फ़ील्ड में टाइप करते समय शॉर्टकट अपने आप रुक जाते हैं।',
+  exportMarkdown: 'Markdown निर्यात',
+  exportPdf: 'PDF निर्यात',
+  installApp: 'ऐप इंस्टॉल करें',
+  installingApp: 'इंस्टॉल हो रहा है...',
+  appInstalledLabel: 'इंस्टॉल हो गया',
+  installGuideTitle: 'PolyDesk इंस्टॉल करें',
+  installGuideIframeHint: 'एक अलग ब्राउज़र टैब में PolyDesk खोलें, फिर एड्रेस बार या साइडबार से इंस्टॉल करें।',
+  installGuideOpenTab: 'अलग टैब में खोलें',
+  installGuideBrowserHint: 'ऐप के रूप में इंस्टॉल करने के लिए ब्राउज़र एड्रेस बार में इंस्टॉल आइकन या मेनू का उपयोग करें।',
+  installGuideIosStep1: '1. Safari टूलबार में Share आइकन दबाएं।',
+  installGuideIosStep2: '2. Add to Home Screen चुनें।',
+  offlineBanner: 'ऑफ़लाइन मोड — कैश्ड डेटा सक्रिय है',
+  installStepShell: 'स्टैंडअलोन ऐप शेल तैयार हो रहा है',
+  installStepCache: 'ऑफ़लाइन कैश और 3D आइकन पंजीकृत हो रहा है',
+  installStepReady: 'वन-टैप लॉन्च के लिए तैयार',
+  loginSetupTitle: 'आपका कार्यक्षेत्र सेट किया जा रहा है',
+  loginStepAuth: 'Google खाता और Gmail एक्सेस की पुष्टि',
+  loginStepSync: 'दस्तावेज़ और द्विभाषी शब्दकोश सिंक हो रहे हैं',
+  loginStepReady: 'PolyDesk कार्यक्षेत्र खुल रहा है',
+  swipeHintLabel: 'कार्यक्षेत्र बदलने के लिए बाएँ या दाएँ स्वाइप करें',
 };
 
 const ja: TranslationDictionary = {
@@ -533,6 +713,36 @@ const ja: TranslationDictionary = {
   languagePairsFilterLabel: '言語ペア',
   uncategorizedLabel: '未分類',
   noMatchingTerms: '現在の検索またはフィルターに一致する用語はありません。',
+  shortcutsTitle: 'キーボードショートカット',
+  shortcutsSubtitle: 'キーを押すか下のワークスペースを選択してすぐに移動できます。',
+  shortcutsNavHeading: 'ワークスペース移動',
+  shortcutsGeneralHeading: 'ワークスペース操作',
+  shortcutOpenModalDesc: 'このショートカット一覧を開閉',
+  shortcutCloseModalDesc: 'ダイアログを閉じる',
+  shortcutToggleThemeDesc: 'ライト / 2.5D ダークを切り替え',
+  shortcutsButtonLabel: 'キーボードショートカット',
+  shortcutCurrentLabel: '現在',
+  shortcutPressHint: 'テキスト入力中はショートカットが自動的に無効になります。',
+  exportMarkdown: 'Markdown 出力',
+  exportPdf: 'PDF 出力',
+  installApp: 'アプリをインストール',
+  installingApp: 'インストール中...',
+  appInstalledLabel: 'インストール済み',
+  installGuideTitle: 'PolyDesk をインストール',
+  installGuideIframeHint: '独立したブラウザタブで PolyDesk を開くと、アドレスバーやサイドバーからワンクリックでインストールできます。',
+  installGuideOpenTab: '新しいタブで開く',
+  installGuideBrowserHint: 'アドレスバーのインストールアイコン、またはブラウザメニューから「アプリをインストール」を選択してください。',
+  installGuideIosStep1: '1. Safari の共有ボタンをタップします。',
+  installGuideIosStep2: '2. 「ホーム画面に追加」を選択します。',
+  offlineBanner: 'オフラインモード — キャッシュを使用中',
+  installStepShell: 'アプリシェルを準備中',
+  installStepCache: 'オフラインキャッシュと 3D アイコンを登録中',
+  installStepReady: 'ワンタップ起動の準備完了',
+  loginSetupTitle: 'ワークスペースを準備しています',
+  loginStepAuth: 'Google アカウントと Gmail 接続を確認中',
+  loginStepSync: 'ドキュメントと用語集を同期中',
+  loginStepReady: 'PolyDesk を開いています',
+  swipeHintLabel: '左右スワイプでワークスペースを切り替え',
 };
 
 const DICTIONARIES: Record<LocaleCode, TranslationDictionary> = {

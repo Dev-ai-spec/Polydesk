@@ -20,7 +20,15 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { getTranslations } from '../i18n/translations.ts';
 import {
   composeEmailWithAi,
@@ -102,6 +110,198 @@ function extractSenderName(fromHeader: string): string {
   return fromHeader.replace(/[<>]/g, '').trim();
 }
 
+interface SwipeableEmailRowProps {
+  msg: GmailMessageSummary;
+  isSelected: boolean;
+  locale: LocaleCode;
+  canArchive: boolean;
+  starLabel: string;
+  archiveLabel: string;
+  trashLabel: string;
+  onSelect: () => void;
+  onToggleStar: () => void;
+  onSwipeLeftAction: () => void;
+}
+
+function SwipeableEmailRow({
+  msg,
+  isSelected,
+  locale,
+  canArchive,
+  starLabel,
+  archiveLabel,
+  trashLabel,
+  onSelect,
+  onToggleStar,
+  onSwipeLeftAction,
+}: SwipeableEmailRowProps) {
+  const [offsetX, setOffsetX] = useState(0);
+  const [isSwiping, setIsSwiping] = useState(false);
+  const dragRef = useRef<{
+    active: boolean;
+    pointerId: number;
+    startX: number;
+    startY: number;
+    axis: 'none' | 'x' | 'y';
+  }>({
+    active: false,
+    pointerId: -1,
+    startX: 0,
+    startY: 0,
+    axis: 'none',
+  });
+
+  const reset = () => {
+    dragRef.current.active = false;
+    dragRef.current.axis = 'none';
+    setIsSwiping(false);
+    setOffsetX(0);
+  };
+
+  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse') return;
+    dragRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      axis: 'none',
+    };
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const s = dragRef.current;
+    if (!s.active || s.pointerId !== e.pointerId) return;
+    const dx = e.clientX - s.startX;
+    const dy = e.clientY - s.startY;
+    if (s.axis === 'none') {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.25) {
+        s.axis = 'x';
+        setIsSwiping(true);
+      } else {
+        s.axis = 'y';
+        return;
+      }
+    }
+    if (s.axis === 'x') {
+      setOffsetX(Math.max(-96, Math.min(96, dx * 0.72)));
+    }
+  };
+
+  const handlePointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const s = dragRef.current;
+    if (!s.active || s.pointerId !== e.pointerId) return;
+    const finalDx = e.clientX - s.startX;
+    const wasX = s.axis === 'x';
+    reset();
+    if (!wasX) return;
+    if (finalDx >= 68) {
+      onToggleStar();
+    } else if (finalDx <= -68) {
+      onSwipeLeftAction();
+    }
+  };
+
+  return (
+    <li className="relative overflow-hidden" data-swipe-ignore="true">
+      {/* Left/Right swipe action reveals */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 flex items-center justify-between px-5 text-xs font-medium pointer-events-none transition-opacity ${
+          Math.abs(offsetX) > 6 ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div
+          className={`flex items-center gap-1.5 text-amber-600 dark:text-amber-400 transition-transform ${
+            offsetX > 48 ? 'scale-105' : 'scale-95'
+          }`}
+        >
+          <Star className="w-4 h-4 fill-current" />
+          <span>{starLabel}</span>
+        </div>
+        <div
+          className={`flex items-center gap-1.5 ${
+            canArchive
+              ? 'text-zinc-700 dark:text-zinc-200'
+              : 'text-red-600 dark:text-red-400'
+          } transition-transform ${offsetX < -48 ? 'scale-105' : 'scale-95'}`}
+        >
+          <span>{canArchive ? archiveLabel : trashLabel}</span>
+          {canArchive ? <Archive className="w-4 h-4" /> : <Trash2 className="w-4 h-4" />}
+        </div>
+      </div>
+
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={reset}
+        onClick={onSelect}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect();
+          }
+        }}
+        style={{
+          transform: offsetX !== 0 ? `translateX(${offsetX}px)` : undefined,
+          transition: isSwiping ? 'none' : 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+        className={`relative w-full text-left px-5 py-3.5 cursor-pointer transition-colors touch-pan-y active:scale-[0.995] ${
+          isSelected
+            ? 'bg-white dark:bg-[#191C22] surface-25d'
+            : 'bg-zinc-50 dark:bg-[#0D0E11] hover:bg-zinc-100/80 dark:hover:bg-[#14161B]'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <span
+            className={`text-xs truncate ${
+              msg.isUnread
+                ? 'font-semibold text-zinc-950 dark:text-white'
+                : 'font-medium text-zinc-700 dark:text-zinc-300'
+            }`}
+          >
+            {extractSenderName(msg.from)}
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              {formatShortDate(msg.timestampMs, locale)}
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleStar();
+              }}
+              aria-label={starLabel}
+              className={`p-0.5 rounded transition-transform active:scale-90 ${
+                msg.isStarred
+                  ? 'text-amber-500'
+                  : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+              }`}
+            >
+              <Star className={`w-3.5 h-3.5 ${msg.isStarred ? 'fill-current' : ''}`} />
+            </button>
+          </div>
+        </div>
+        <p
+          className={`text-sm truncate mb-0.5 ${
+            msg.isUnread
+              ? 'font-semibold text-zinc-900 dark:text-zinc-100'
+              : 'font-medium text-zinc-800 dark:text-zinc-200'
+          }`}
+        >
+          {msg.subject}
+        </p>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">{msg.snippet}</p>
+      </div>
+    </li>
+  );
+}
+
 export function MailWorkspace({
   locale,
   accessToken,
@@ -165,7 +365,11 @@ export function MailWorkspace({
 
   // Confirmation dialogs
   const [confirmSendOpen, setConfirmSendOpen] = useState(false);
-  const [confirmTrashTarget, setConfirmTrashTarget] = useState<GmailMessageDetail | null>(null);
+  const [confirmTrashTarget, setConfirmTrashTarget] = useState<{
+    id: string;
+    subject: string;
+    from: string;
+  } | null>(null);
 
   const cleanupAudioSessions = useCallback(() => {
     if (liveDictationRef.current) {
@@ -341,14 +545,16 @@ export function MailWorkspace({
     }
   };
 
-  const handleArchive = async (msg: GmailMessageDetail) => {
+  const handleArchive = async (msg: { id: string }) => {
     if (!accessToken) return;
     try {
       setIsMutating(true);
       await modifyGmailMessageLabels(accessToken, msg.id, [], ['INBOX']);
       setMessages((prev) => prev.filter((m) => m.id !== msg.id));
-      setSelectedId(null);
-      setDetail(null);
+      if (selectedId === msg.id) {
+        setSelectedId(null);
+        setDetail(null);
+      }
     } catch (err) {
       if (err instanceof GmailAuthError) onAuthExpired();
       else setActionNotice(err instanceof Error ? err.message : t.errorGeneric);
@@ -792,73 +998,27 @@ export function MailWorkspace({
             </div>
           ) : (
             <ul className="divide-y divide-zinc-200 dark:divide-[#1E2028]">
-              {messages.map((msg) => {
-                const isSelected = msg.id === selectedId;
-                return (
-                  <li key={msg.id}>
-                    <div
-                      onClick={() => setSelectedId(msg.id)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setSelectedId(msg.id);
-                        }
-                      }}
-                      className={`w-full text-left px-5 py-3.5 cursor-pointer transition-colors ${
-                        isSelected
-                          ? 'bg-white dark:bg-[#191C22] surface-25d'
-                          : 'hover:bg-zinc-100/80 dark:hover:bg-[#14161B]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span
-                          className={`text-xs truncate ${
-                            msg.isUnread
-                              ? 'font-semibold text-zinc-950 dark:text-white'
-                              : 'font-medium text-zinc-700 dark:text-zinc-300'
-                          }`}
-                        >
-                          {extractSenderName(msg.from)}
-                        </span>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                            {formatShortDate(msg.timestampMs, locale)}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              void handleToggleStar(msg);
-                            }}
-                            aria-label={msg.isStarred ? t.unstarAction : t.starAction}
-                            className={`p-0.5 rounded transition-colors ${
-                              msg.isStarred
-                                ? 'text-amber-500'
-                                : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
-                            }`}
-                          >
-                            <Star className={`w-3.5 h-3.5 ${msg.isStarred ? 'fill-current' : ''}`} />
-                          </button>
-                        </div>
-                      </div>
-                      <p
-                        className={`text-sm truncate mb-0.5 ${
-                          msg.isUnread
-                            ? 'font-semibold text-zinc-900 dark:text-zinc-100'
-                            : 'font-medium text-zinc-800 dark:text-zinc-200'
-                        }`}
-                      >
-                        {msg.subject}
-                      </p>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
-                        {msg.snippet}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
+              {messages.map((msg) => (
+                <SwipeableEmailRow
+                  key={msg.id}
+                  msg={msg}
+                  isSelected={msg.id === selectedId}
+                  locale={locale}
+                  canArchive={folder === 'INBOX'}
+                  starLabel={msg.isStarred ? t.unstarAction : t.starAction}
+                  archiveLabel={t.archiveAction}
+                  trashLabel={t.trashAction}
+                  onSelect={() => setSelectedId(msg.id)}
+                  onToggleStar={() => void handleToggleStar(msg)}
+                  onSwipeLeftAction={() => {
+                    if (folder === 'INBOX') {
+                      void handleArchive(msg);
+                    } else {
+                      setConfirmTrashTarget(msg);
+                    }
+                  }}
+                />
+              ))}
             </ul>
           )}
         </div>
@@ -886,7 +1046,7 @@ export function MailWorkspace({
               </p>
             </div>
           ) : (
-            <div className="p-6 lg:p-8 max-w-4xl">
+            <div key={detail.id} className="p-6 lg:p-8 max-w-4xl animate-panel-reveal">
               {/* Action bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-zinc-200 dark:border-[#23262E]">
                 <div className="flex flex-wrap items-center gap-2">
@@ -1050,11 +1210,11 @@ export function MailWorkspace({
       {/* Compose / Reply Modal with AI & Voice Writing Assistant */}
       {isComposing && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-[2px] p-4 animate-modal-backdrop"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-3xl bg-white dark:bg-[#17191E] border border-zinc-200 dark:border-[#2B2F39] rounded-xl overflow-hidden flex flex-col max-h-[92vh] surface-25d">
+          <div className="w-full max-w-3xl bg-white dark:bg-[#17191E] border border-zinc-200 dark:border-[#2B2F39] rounded-xl overflow-hidden flex flex-col max-h-[92vh] surface-25d animate-panel-reveal">
             <div className="px-6 py-4 border-b border-zinc-200 dark:border-[#252832] flex items-center justify-between gap-4 bg-zinc-50 dark:bg-[#131519]">
               <h2 className="text-base font-semibold font-display text-zinc-900 dark:text-zinc-100">
                 {t.composeTitle}

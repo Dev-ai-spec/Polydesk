@@ -41,12 +41,12 @@ export function ConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-[2px] p-4 animate-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
     >
-      <div className="w-full max-w-md bg-white dark:bg-[#17191E] border border-zinc-200 dark:border-[#2B2F39] rounded-xl p-6 surface-25d">
+      <div className="w-full max-w-md bg-white dark:bg-[#17191E] border border-zinc-200 dark:border-[#2B2F39] rounded-xl p-6 surface-25d animate-panel-reveal">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div className="flex items-center gap-2.5">
             {isDestructive && (
